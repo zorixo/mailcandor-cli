@@ -11,7 +11,7 @@ const HELP = `mailcandor <command>
   emails list [--status <s>] [--limit n]     emails get <id>     emails cancel <id>
   check --subject <s> (--html <h> | --html-file <f> | --text <t>)     spam score, no send
   domains list     domains add <name> [--return-path <sub>] [--region <r>]     domains verify <id>
-  keys list        keys create <name> [--sending] [--domain <id>]
+  keys list        keys create <name> [--sending] [--domain <id>]        keys revoke <id>
   received list    received get <id>
   webhooks list    webhooks create <url> --events email.delivered,email.bounced
   whoami | usage
@@ -36,7 +36,7 @@ export async function run(argv, { client, out = console.log, err = console.error
     check: () => mc.emails.check({ subject: need(o.subject, '--subject'), ...content() }),
     emails: { list: () => mc.emails.list({ status: o.status, limit: o.limit }), get: () => mc.emails.get(need(arg, 'email id')), cancel: () => mc.emails.cancel(need(arg, 'email id')) },
     domains: { list: () => mc.domains.list(), add: () => mc.domains.create({ name: need(arg, 'domain name'), custom_return_path: o['return-path'], region: o.region }), verify: () => mc.domains.verify(need(arg, 'domain id')) },
-    keys: { list: () => mc.apiKeys.list(), create: () => mc.apiKeys.create({ name: need(arg, 'key name'), permission: o.sending ? 'sending' : 'full', domain_id: o.domain }) },
+    keys: { list: () => mc.apiKeys.list(), create: () => mc.apiKeys.create({ name: need(arg, 'key name'), permission: o.sending ? 'sending' : 'full', domain_id: o.domain }), revoke: () => mc.apiKeys.remove(need(arg, 'key id')) },
     received: { list: () => mc.receiving.list({ limit: o.limit }), get: () => mc.receiving.get(need(arg, 'email id')) },
     webhooks: { list: () => mc.webhooks.list(), create: () => mc.webhooks.create({ url: need(arg, 'url'), events: list(need(o.events, '--events')) }) },
     whoami: () => mc.whoami(),
@@ -46,7 +46,7 @@ export async function run(argv, { client, out = console.log, err = console.error
   if (!route) { err(`Unknown command: ${[cmd, sub].filter(Boolean).join(' ')}\n\n${HELP}`); return 2; }
   const { data, error } = await route();
   if (error) { err(`${error.type}: ${error.message}${error.field ? ` (${error.field})` : ''}`); return 1; }
-  out(JSON.stringify(data, null, 2));
+  out(data === null ? 'Done.' : JSON.stringify(data, null, 2));
   return 0;
 }
 

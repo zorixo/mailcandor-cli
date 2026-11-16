@@ -13,6 +13,7 @@ mailcandor emails cancel <id>
 mailcandor domains add acme.com --return-path bounces
 mailcandor domains verify <id>
 mailcandor keys create "shop" --sending --domain <domain-id>
+mailcandor keys revoke <key-id>
 mailcandor received list
 mailcandor check --subject "Act now" --text "100% free"   # spam score, nothing sent
 ```

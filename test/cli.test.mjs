@@ -37,3 +37,10 @@ test('missing required flags and unknown commands fail clearly', async () => {
   await assert.rejects(run(['send', '--to', 'b@y.test'], { client: f.client }), /Missing --from/);
   assert.equal(await run(['nope'], { client: f.client, err: (s) => errs.push(s) }), 2);
 });
+
+test('keys revoke calls apiKeys.remove', async () => {
+  const f = fake({ data: null, error: null }); const out = [];
+  assert.equal(await run(['keys', 'revoke', 'k1'], { client: f.client, out: (s) => out.push(s) }), 0);
+  assert.deepEqual(f.calls[0], ['apiKeys', 'remove', 'k1']);
+  assert.equal(out[0], 'Done.');
+});
