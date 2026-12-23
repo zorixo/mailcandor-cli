@@ -1,12 +1,31 @@
 {
   "name": "mailcandor-cli",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Command-line tool for the Mailcandor email API",
   "license": "MIT",
   "type": "module",
-  "bin": { "mailcandor": "./cli.js" },
-  "files": ["cli.js"],
-  "engines": { "node": ">=18" },
-  "dependencies": { "mailcandor": "file:../node" },
-  "scripts": { "test": "node --test test/" }
+  "bin": {
+    "mailcandor": "cli.js"
+  },
+  "files": [
+    "cli.js"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "mailcandor": "^1.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "author": "Zorixo Ventures Ltd",
+  "homepage": "https://mailcandor.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zorixo/mailcandor-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zorixo/mailcandor-cli/issues"
+  }
 }
